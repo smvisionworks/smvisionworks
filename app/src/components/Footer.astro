@@ -1,0 +1,77 @@
+---
+
+const services = [
+  'Mobile Applications',
+  'Web Development',
+  'Desktop Software',
+  'Database Design',
+  'Web Services & APIs',
+  'UI/UX Design'
+];
+
+const contactInfo = [
+  { icon: '📧', text: 'info@smvisionworks.com' },
+  { icon: '📞', text: '+1 (555) 123-4567' },
+  { icon: '📍', text: '123 Tech Street, Silicon Valley, CA' }
+];
+---
+
+<footer class="bg-gradient-to-br from-gray-900 to-black text-white">
+  <div class="container mx-auto px-6 py-12">
+    <div class="grid md:grid-cols-4 gap-8">
+      <!-- Company Info -->
+      <div class="md:col-span-2">
+        <a href="/" class="flex items-center space-x-2 mb-6">
+          <div class="w-12 h-12 bg-gradient-to-br from-primary-500 to-accent-blue rounded-lg flex items-center justify-center">
+            <span class="text-white font-bold text-2xl">SM</span>
+          </div>
+          <span class="text-3xl font-bold">SMVision Works</span>
+        </a>
+        <p class="text-gray-300 mb-6 max-w-md">
+          Transforming ideas into exceptional digital solutions. We build software that powers businesses and delights users.
+        </p>
+        <div class="flex space-x-4">
+          <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-600 transition-colors">
+            <span>𝕏</span>
+          </a>
+          <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-600 transition-colors">
+            <span>in</span>
+          </a>
+          <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-600 transition-colors">
+            <span>f</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h3 class="text-xl font-bold mb-6">Our Services</h3>
+        <ul class="space-y-3">
+          {services.map((service) => (
+            <li class="flex items-center space-x-2">
+              <div class="w-2 h-2 bg-accent-blue rounded-full"></div>
+              <span class="text-gray-300 hover:text-white transition-colors">{service}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div>
+        <h3 class="text-xl font-bold mb-6">Get In Touch</h3>
+        <ul class="space-y-4">
+          {contactInfo.map((item) => (
+            <li class="flex items-center space-x-3">
+              <span class="text-xl">{item.icon}</span>
+              <span class="text-gray-300">{item.text}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+      <p>&copy; {new Date().getFullYear()} SMVision Works. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,133 @@
+---
+
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Our Services">
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-primary-50 to-accent-teal/10 -z-10"></div>
+    <div class="container mx-auto px-6 py-16">
+      <div class="max-w-3xl mx-auto text-center">
+        <h1 class="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary-700 to-accent-teal bg-clip-text text-transparent">
+          Our Services
+        </h1>
+        <p class="text-xl text-gray-600">
+          End-to-end software solutions tailored to your business needs
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Categories -->
+  <section class="py-16">
+    <div class="container mx-auto px-6">
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {[
+          {
+            icon: '📱',
+            title: 'Mobile Development',
+            desc: 'Native and cross-platform mobile apps for iOS & Android',
+            features: ['React Native', 'Flutter', 'Swift', 'Kotlin'],
+            color: 'from-blue-500 to-cyan-400'
+          },
+          {
+            icon: '🌐',
+            title: 'Web Development',
+            desc: 'Modern web applications and websites',
+            features: ['React', 'Vue.js', 'Next.js', 'Astro'],
+            color: 'from-purple-500 to-pink-400'
+          },
+          {
+            icon: '💻',
+            title: 'Desktop Software',
+            desc: 'Cross-platform desktop applications',
+            features: ['Electron', '.NET', 'JavaFX', 'Qt'],
+            color: 'from-green-500 to-teal-400'
+          },
+          {
+            icon: '🛠️',
+            title: 'Web Services & APIs',
+            desc: 'RESTful APIs and microservices architecture',
+            features: ['Node.js', 'Python', '.NET Core', 'GraphQL'],
+            color: 'from-orange-500 to-red-400'
+          },
+          {
+            icon: '🗄️',
+            title: 'Database Design',
+            desc: 'Scalable database architecture and management',
+            features: ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis'],
+            color: 'from-indigo-500 to-purple-400'
+          },
+          {
+            icon: '🎨',
+            title: 'UI/UX Design',
+            desc: 'User-centered design and prototyping',
+            features: ['Figma', 'Adobe XD', 'User Research', 'Wireframing'],
+            color: 'from-pink-500 to-rose-400'
+          }
+        ].map((service) => (
+          <div class="group bg-white rounded-2xl p-8 border border-gray-100 hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+            <div class={`w-16 h-16 bg-gradient-to-br ${service.color} rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
+              <span class="text-3xl text-white">{service.icon}</span>
+            </div>
+            <h3 class="text-2xl font-bold mb-4">{service.title}</h3>
+            <p class="text-gray-600 mb-6">{service.desc}</p>
+            <div class="space-y-2">
+              {service.features.map((feature) => (
+                <div class="flex items-center space-x-2">
+                  <div class="w-2 h-2 bg-primary-500 rounded-full"></div>
+                  <span class="text-gray-700">{feature}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="py-16 bg-gradient-to-b from-white to-gray-50">
+    <div class="container mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-12">Our Development Process</h2>
+      <div class="grid md:grid-cols-4 gap-8">
+        {[
+          { number: '01', title: 'Discovery', desc: 'Requirements analysis & planning' },
+          { number: '02', title: 'Design', desc: 'UI/UX design & architecture' },
+          { number: '03', title: 'Development', desc: 'Agile development & testing' },
+          { number: '04', title: 'Deployment', desc: 'Launch & ongoing support' }
+        ].map((step, index) => (
+          <div class="relative">
+            <div class="bg-white p-6 rounded-xl border border-gray-100 text-center">
+              <div class="text-4xl font-bold text-primary-500 mb-4">{step.number}</div>
+              <h4 class="text-xl font-bold mb-2">{step.title}</h4>
+              <p class="text-gray-600">{step.desc}</p>
+            </div>
+            {index < 3 && (
+              <div class="hidden md:block absolute top-1/2 right-0 w-full h-0.5 bg-gradient-to-r from-primary-200 to-transparent -translate-y-1/2"></div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 text-center">
+    <div class="container mx-auto px-6">
+      <h2 class="text-4xl font-bold mb-6">Need a Custom Solution?</h2>
+      <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+        We specialize in building custom software solutions that solve unique business challenges.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/contact" class="inline-block bg-gradient-to-r from-primary-600 to-accent-blue text-white font-bold px-8 py-4 rounded-full hover:shadow-xl transition-all">
+          Get a Free Consultation
+        </a>
+        <a href="/quote" class="inline-block border-2 border-primary-600 text-primary-600 font-bold px-8 py-4 rounded-full hover:bg-primary-50 transition-all">
+          Request a Quote
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

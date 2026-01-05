@@ -1,0 +1,107 @@
+---
+
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="About Us">
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-primary-50 to-accent-blue/10 -z-10"></div>
+    <div class="container mx-auto px-6 py-16">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary-700 to-accent-blue bg-clip-text text-transparent">
+          Our Story
+        </h1>
+        <p class="text-xl text-gray-600 mb-8">
+          Founded with a vision to transform businesses through innovative software solutions
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section class="py-16">
+    <div class="container mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-12">
+        <div class="bg-white rounded-2xl p-8 shadow-xl border border-gray-100">
+          <div class="w-16 h-16 bg-gradient-to-br from-primary-500 to-accent-blue rounded-xl flex items-center justify-center mb-6">
+            <span class="text-2xl text-white">🎯</span>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Our Mission</h3>
+          <p class="text-gray-600">
+            To empower businesses with cutting-edge software solutions that drive growth, enhance efficiency, and create exceptional user experiences. We believe in building technology that matters.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 shadow-xl border border-gray-100">
+          <div class="w-16 h-16 bg-gradient-to-br from-accent-purple to-accent-teal rounded-xl flex items-center justify-center mb-6">
+            <span class="text-2xl text-white">👁️</span>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Our Vision</h3>
+          <p class="text-gray-600">
+            To be the leading software development partner for innovative companies worldwide, recognized for our technical excellence, client-centric approach, and transformative digital solutions.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="py-16 bg-gradient-to-b from-white to-gray-50">
+    <div class="container mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-12">Our Values</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        {[
+          { icon: '💡', title: 'Innovation', desc: 'Constantly pushing boundaries with modern technologies' },
+          { icon: '🤝', title: 'Partnership', desc: 'Working collaboratively to achieve your goals' },
+          { icon: '⚡', title: 'Excellence', desc: 'Delivering high-quality, reliable solutions' },
+          { icon: '🔄', title: 'Agility', desc: 'Adapting quickly to changing requirements' },
+          { icon: '🔒', title: 'Integrity', desc: 'Transparent and honest in all dealings' },
+          { icon: '🎨', title: 'Creativity', desc: 'Designing solutions that stand out' }
+        ].map((value) => (
+          <div class="bg-white p-6 rounded-xl border border-gray-100 hover:shadow-lg transition-shadow">
+            <div class="text-3xl mb-4">{value.icon}</div>
+            <h4 class="text-xl font-bold mb-2">{value.title}</h4>
+            <p class="text-gray-600">{value.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="py-16">
+    <div class="container mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-12">Our Leadership</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        {[
+          { name: 'Alex Johnson', role: 'CEO & Founder', bio: '15+ years in software architecture' },
+          { name: 'Sarah Chen', role: 'CTO', bio: 'Expert in scalable systems' },
+          { name: 'Marcus Lee', role: 'Head of Design', bio: 'Award-winning UI/UX designer' }
+        ].map((member) => (
+          <div class="text-center">
+            <div class="w-48 h-48 mx-auto mb-6 bg-gradient-to-br from-primary-200 to-accent-blue/30 rounded-full flex items-center justify-center text-6xl">
+              👤
+            </div>
+            <h3 class="text-2xl font-bold mb-2">{member.name}</h3>
+            <p class="text-primary-600 font-medium mb-2">{member.role}</p>
+            <p class="text-gray-600">{member.bio}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-16 bg-gradient-to-r from-primary-600 to-accent-blue">
+    <div class="container mx-auto px-6 text-center">
+      <h2 class="text-4xl font-bold text-white mb-6">Ready to Build Something Amazing?</h2>
+      <p class="text-primary-100 text-xl mb-8 max-w-2xl mx-auto">
+        Join the hundreds of businesses we've helped transform with custom software solutions.
+      </p>
+      <a href="/contact" class="inline-block bg-white text-primary-600 font-bold px-8 py-4 rounded-full hover:shadow-2xl transition-all duration-300">
+        Start Your Project Today
+      </a>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/* SMVision Works – improved, purple-free theme */
+@theme {
+  /* Primary palette: richer blues for digital/tech feel */
+  --color-primary-50: #f0f5ff;
+  --color-primary-100: #dbe9ff;
+  --color-primary-200: #b6d4ff;
+  --color-primary-300: #84b9ff;
+  --color-primary-400: #4f9eff;
+  --color-primary-500: #1f86ff;
+  --color-primary-600: #1664d4;
+  --color-primary-700: #104ab8;
+  --color-primary-800: #0c3595;
+  --color-primary-900: #0a2a7a;
+
+  /* Accent colors: blue + fresh options instead of purple */
+  --color-accent-blue: #007BFF;    /* bright CTA blue */
+  --color-accent-teal: #1ACAB9;    /* vibrant teal */
+  --color-accent-orange: #FF6B3C;  /* warm, energetic orange */
+  --color-accent-green: #22C55E;   /* fresh green for highlights */
+
+  /* Supporting neutral & gray tones */
+  --color-gray-50: #fafafa;
+  --color-gray-100: #f2f2f2;
+  --color-gray-200: #e5e5e5;
+  --color-gray-300: #d4d4d4;
+  --color-gray-400: #a3a3a3;
+  --color-gray-500: #737373;
+  --color-gray-600: #525252;
+  --color-gray-700: #404040;
+  --color-gray-800: #262626;
+  --color-gray-900: #171717;
+
+  /* Fonts */
+  --font-sans: Inter, system-ui, sans-serif;
+  --font-mono: "Fira Code", monospace;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(90deg, var(--color-primary-500), var(--color-primary-600));
+  --gradient-accent: linear-gradient(90deg, var(--color-accent-blue), var(--color-accent-orange));
+  --gradient-teal: linear-gradient(90deg, var(--color-accent-teal), var(--color-accent-blue));
+}
