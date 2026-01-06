@@ -1,144 +1,153 @@
 ---
-
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Get a Quote">
-  <!-- Hero -->
-  <section class="relative overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-br from-primary-50 to-accent-blue/10 -z-10"></div>
-    <div class="container mx-auto px-6 py-16">
-      <div class="max-w-4xl mx-auto text-center">
-        <h1 class="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary-700 to-accent-blue bg-clip-text text-transparent">
-          Get Your Free Quote
-        </h1>
-        <p class="text-xl text-gray-600">
-          Tell us about your project and we'll provide a detailed estimate
-        </p>
-      </div>
+<Layout title="Get a Quote | SM Vision Works">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    .premium-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    @keyframes textReveal { 
+      0% { transform: translateY(60px); opacity: 0; filter: blur(10px); } 
+      100% { transform: translateY(0); opacity: 1; filter: blur(0); } 
+    }
+
+    .animate-reveal { 
+      animation: textReveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; 
+    }
+
+    .animation-delay-200 { animation-delay: 0.3s; }
+
+    /* Custom Checkbox Logic */
+    .service-card:has(input:checked) {
+      border-color: #0ea5e9;
+      background-color: #f0f9ff;
+    }
+  </style>
+
+  <section class="relative pt-72 pb-32 overflow-hidden bg-[#0a1425] premium-font">
+    <div class="container mx-auto px-6 text-center relative z-30">
+      <h1 class="text-6xl md:text-9xl font-extrabold mb-8 text-white tracking-tighter uppercase leading-none animate-reveal">
+        Launch Your <span class="text-sky-500">Vision</span>
+      </h1>
+      <p class="text-xl md:text-2xl text-white/50 max-w-3xl mx-auto leading-relaxed font-light tracking-tight animate-reveal opacity-0 animation-delay-200">
+        Tell us about your project requirements and get a <span class="text-white font-medium">market-defining strategy</span> and estimate within 24 hours.
+      </p>
     </div>
+    
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-sky-500/10 rounded-full blur-[160px] z-0"></div>
   </section>
 
-  <!-- Quote Form -->
-  <section class="py-16">
+  <section class="py-24 bg-white relative z-30 -mt-16 rounded-t-[4rem] premium-font">
     <div class="container mx-auto px-6">
-      <div class="max-w-4xl mx-auto">
-        <div class="bg-white rounded-2xl p-8 shadow-xl border border-gray-100">
-          <form class="space-y-8">
-            <!-- Project Type -->
+      <div class="max-w-5xl mx-auto">
+        <div class="bg-slate-50 rounded-[3.5rem] p-8 md:p-16 shadow-2xl shadow-slate-200/50 border border-slate-100">
+          
+          <!-- FORMSPREE FORM -->
+          <form action="https://formspree.io/f/xdakrvwq" method="POST" class="space-y-16">
+            
             <div>
-              <h3 class="text-2xl font-bold mb-6">1. Project Type</h3>
-              <div class="grid md:grid-cols-2 gap-4">
-                {[
-                  { name: 'mobile', label: '📱 Mobile App', desc: 'iOS, Android, or Cross-platform' },
-                  { name: 'web', label: '🌐 Website/Web App', desc: 'Responsive websites & web apps' },
-                  { name: 'desktop', label: '💻 Desktop Software', desc: 'Windows, macOS, or Linux apps' },
-                  { name: 'api', label: '🛠️ API Development', desc: 'RESTful APIs & microservices' },
-                  { name: 'database', label: '🗄️ Database Design', desc: 'Database architecture & optimization' },
-                  { name: 'design', label: '🎨 UI/UX Design', desc: 'Interface design & prototyping' }
+              <div class="flex items-center space-x-6 mb-10">
+                <span class="flex items-center justify-center w-12 h-12 bg-[#0a1425] text-white rounded-2xl font-black text-sm shadow-xl shadow-slate-900/20">01</span>
+                <h3 class="text-3xl font-extrabold uppercase tracking-tighter text-[#0a1425]">Select Services</h3>
+              </div>
+              <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {[ 
+                  { name: 'web', label: 'Web Development', desc: 'Custom platforms' },
+                  { name: 'mobile', label: 'Mobile Apps', desc: 'iOS & Android' },
+                  { name: 'visuals', label: 'Visual Content', desc: 'Cinematic Video' },
+                  { name: 'design', label: 'Graphic Design', desc: 'Brand Identity' },
+                  { name: 'it', label: 'IT Maintenance', desc: 'Systems Support' },
+                  { name: 'server', label: 'Server Install', desc: 'Infrastructure' }
                 ].map((type) => (
-                  <label class="flex items-start p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-primary-500">
-                    <input type="checkbox" name="project-type" value={type.name} class="mt-1 mr-3" />
-                    <div>
-                      <div class="font-bold">{type.label}</div>
-                      <div class="text-sm text-gray-600">{type.desc}</div>
+                  <label class="service-card group relative flex items-start p-6 bg-white border-2 border-slate-200 rounded-[2rem] cursor-pointer hover:border-sky-400 transition-all duration-300 shadow-sm">
+                    <input type="checkbox" name="services" value={type.name} class="mt-1.5 w-5 h-5 accent-sky-500" />
+                    <div class="ml-4">
+                      <div class="font-extrabold text-[#0a1425] uppercase text-[12px] tracking-wider leading-tight group-hover:text-sky-600 transition-colors">{type.label}</div>
+                      <div class="text-[10px] text-slate-400 mt-1 font-bold uppercase tracking-widest">{type.desc}</div>
                     </div>
                   </label>
                 ))}
               </div>
             </div>
 
-            <!-- Timeline & Budget -->
-            <div class="grid md:grid-cols-2 gap-8">
+            <div class="grid md:grid-cols-2 gap-12">
               <div>
-                <h3 class="text-2xl font-bold mb-6">2. Timeline</h3>
-                <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500">
-                  <option>When do you need it?</option>
-                  <option>ASAP (1-2 months)</option>
-                  <option>Within 3-4 months</option>
-                  <option>Within 6 months</option>
-                  <option>Flexible timeline</option>
+                <div class="flex items-center space-x-6 mb-8">
+                  <span class="flex items-center justify-center w-12 h-12 bg-[#0a1425] text-white rounded-2xl font-black text-sm">02</span>
+                  <h3 class="text-3xl font-extrabold uppercase tracking-tighter text-[#0a1425]">Timeline</h3>
+                </div>
+                <select name="timeline" class="w-full px-8 py-5 bg-white border-none rounded-2xl focus:ring-2 focus:ring-sky-500 outline-none font-bold text-slate-700 appearance-none cursor-pointer shadow-sm">
+                  <option>Urgent (ASAP)</option>
+                  <option>1 — 2 Months</option>
+                  <option>3+ Months</option>
+                  <option>Ongoing Support</option>
                 </select>
               </div>
               
               <div>
-                <h3 class="text-2xl font-bold mb-6">3. Budget Range</h3>
-                <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500">
-                  <option>Select budget range</option>
-                  <option>$5,000 - $15,000</option>
-                  <option>$15,000 - $50,000</option>
-                  <option>$50,000 - $100,000</option>
-                  <option>$100,000+</option>
-                  <option>Not sure / Need consultation</option>
+                <div class="flex items-center space-x-6 mb-8">
+                  <span class="flex items-center justify-center w-12 h-12 bg-[#0a1425] text-white rounded-2xl font-black text-sm">03</span>
+                  <h3 class="text-3xl font-extrabold uppercase tracking-tighter text-[#0a1425]">Budget (ZAR)</h3>
+                </div>
+                <select name="budget" class="w-full px-8 py-5 bg-white border-none rounded-2xl focus:ring-2 focus:ring-sky-500 outline-none font-bold text-slate-700 appearance-none cursor-pointer shadow-sm">
+                  <option value="2500">R2,500 — R10,000</option>
+                  <option value="10000">R10,000 — R25,000</option>
+                  <option value="25000">R25,000 — R75,000</option>
+                  <option value="75000">R75,000 — R150,000</option>
+                  <option value="150000">R150,000+</option>
+                  <option value="custom">Custom / Not sure</option>
                 </select>
               </div>
             </div>
 
-            <!-- Project Details -->
             <div>
-              <h3 class="text-2xl font-bold mb-6">4. Project Details</h3>
-              <textarea rows="8" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500" placeholder="Describe your project in detail..."></textarea>
+              <div class="flex items-center space-x-6 mb-8">
+                <span class="flex items-center justify-center w-12 h-12 bg-[#0a1425] text-white rounded-2xl font-black text-sm">04</span>
+                <h3 class="text-3xl font-extrabold uppercase tracking-tighter text-[#0a1425]">Project Brief</h3>
+              </div>
+              <textarea name="details" rows="6" class="w-full px-8 py-6 bg-white border-none rounded-[2rem] focus:ring-2 focus:ring-sky-500 outline-none font-medium text-slate-700 resize-none shadow-sm" placeholder="Briefly describe your vision and specific goals..."></textarea>
             </div>
 
-            <!-- Contact Info -->
             <div>
-              <h3 class="text-2xl font-bold mb-6">5. Your Information</h3>
+              <div class="flex items-center space-x-6 mb-8">
+                <span class="flex items-center justify-center w-12 h-12 bg-[#0a1425] text-white rounded-2xl font-black text-sm">05</span>
+                <h3 class="text-3xl font-extrabold uppercase tracking-tighter text-[#0a1425]">Identity</h3>
+              </div>
               <div class="grid md:grid-cols-2 gap-6">
-                <div>
-                  <label class="block text-gray-700 mb-2">Full Name *</label>
-                  <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg" required />
-                </div>
-                <div>
-                  <label class="block text-gray-700 mb-2">Email *</label>
-                  <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg" required />
-                </div>
-                <div>
-                  <label class="block text-gray-700 mb-2">Company</label>
-                  <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg" />
-                </div>
-                <div>
-                  <label class="block text-gray-700 mb-2">Phone</label>
-                  <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg" />
-                </div>
+                <input type="text" name="name" placeholder="Full Name" class="w-full px-8 py-5 bg-white border-none rounded-2xl focus:ring-2 focus:ring-sky-500 outline-none font-bold shadow-sm" required />
+                <input type="email" name="email" placeholder="Email Address" class="w-full px-8 py-5 bg-white border-none rounded-2xl focus:ring-2 focus:ring-sky-500 outline-none font-bold shadow-sm" required />
+                <input type="text" name="company" placeholder="Company / Brand" class="w-full px-8 py-5 bg-white border-none rounded-2xl focus:ring-2 focus:ring-sky-500 outline-none font-bold shadow-sm" />
+                <input type="tel" name="phone" placeholder="Phone Number" class="w-full px-8 py-5 bg-white border-none rounded-2xl focus:ring-2 focus:ring-sky-500 outline-none font-bold shadow-sm" />
               </div>
             </div>
 
-            <div class="bg-primary-50 p-6 rounded-xl">
-              <h4 class="text-lg font-bold mb-4">What happens next?</h4>
-              <ol class="list-decimal list-inside space-y-2 text-gray-700">
-                <li>We'll review your requirements within 24 hours</li>
-                <li>Schedule a free consultation call</li>
-                <li>Provide a detailed project proposal</li>
-                <li>Start development once approved</li>
-              </ol>
-            </div>
-
-            <button type="submit" class="w-full bg-gradient-to-r from-primary-600 to-accent-blue text-white font-bold py-4 rounded-lg text-xl hover:shadow-xl transition-all">
-              Submit Quote Request
+            <button type="submit" class="w-full bg-[#0a1425] text-white font-black uppercase tracking-[0.3em] py-8 rounded-[2rem] text-[11px] hover:bg-sky-600 hover:shadow-2xl hover:shadow-sky-500/40 transition-all duration-500 transform hover:-translate-y-1">
+              Send Quote Request
             </button>
+
           </form>
+          <!-- END FORMSPREE FORM -->
+
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Process -->
-  <section class="py-16 bg-gradient-to-b from-white to-gray-50">
+  <section class="py-32 bg-[#0a1425] text-white border-t border-white/5 premium-font">
     <div class="container mx-auto px-6">
-      <h2 class="text-4xl font-bold text-center mb-12">Why Choose Us?</h2>
-      <div class="grid md:grid-cols-3 gap-8">
-        {[
-          { icon: '✅', title: 'Transparent Pricing', desc: 'Clear quotes with no hidden fees' },
-          { icon: '🔄', title: 'Flexible Engagement', desc: 'Hourly, fixed-price, or dedicated team' },
-          { icon: '🛡️', title: 'NDA Protected', desc: 'Your ideas are safe with us' },
-          { icon: '🎯', title: 'Expert Team', desc: 'Senior developers & designers' },
-          { icon: '📈', title: 'Scalable Solutions', desc: 'Built to grow with your business' },
-          { icon: '⏱️', title: 'On-Time Delivery', desc: '95%+ on-time delivery rate' }
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        {[ 
+          { title: 'NDA Protected', desc: 'Your intellectual property is legally secured before we start.' },
+          { title: 'Market Strategy', desc: 'We build for market dominance, not just for function.' },
+          { title: 'Senior Engineering', desc: 'Scalable, clean code built by ICT professionals.' },
+          { title: 'Cinematic Polish', desc: 'World-class visual standards in every digital asset.' }
         ].map((item) => (
-          <div class="text-center">
-            <div class="text-4xl mb-4">{item.icon}</div>
-            <h3 class="text-xl font-bold mb-2">{item.title}</h3>
-            <p class="text-gray-600">{item.desc}</p>
+          <div class="group">
+            <div class="w-12 h-1 bg-sky-500 mb-6 group-hover:w-24 transition-all duration-500"></div>
+            <h4 class="text-xl font-extrabold uppercase tracking-tighter mb-4">{item.title}</h4>
+            <p class="text-sm text-white/40 font-medium leading-relaxed">{item.desc}</p>
           </div>
         ))}
       </div>

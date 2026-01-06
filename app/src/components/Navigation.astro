@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import logoSrc from '../assets/logo.png';
 
 const navItems = [
@@ -10,28 +11,37 @@ const navItems = [
 ]
 ---
 
-<nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100">
-  <div class="container mx-auto px-6 py-4">
+<nav class="fixed w-full top-0 z-[100] bg-white/90 backdrop-blur-xl border-b border-gray-100 premium-font">
+  <div class="container mx-auto px-6 py-4 md:py-5">
     <div class="flex items-center justify-between">
-      <!-- Logo -->
-      <a href="/" class="flex items-center space-x-2">
-         <img src={logoSrc.src} alt="SM Vision Works" class="w-10 h-10 rounded-lg" />
-
-       
-        <span class="text-2xl font-bold bg-gradient-to-r from-primary-700 to-accent-blue bg-clip-text text-transparent">
-          SMVision Works
-        </span>
+      
+      <a href="/" class="flex items-center space-x-3 md:space-x-5 group relative z-[110]">
+        <div class="overflow-hidden">
+           <Image 
+            src={logoSrc} 
+            alt="SM Vision Works Logo" 
+            width={64} 
+            height={64} 
+            class="w-12 h-12 md:w-16 md:h-16 object-contain transform group-hover:scale-105 transition-transform duration-500"
+          />
+        </div>
+        
+        <div class="flex flex-col overflow-hidden">
+          <h1 class="text-xl md:text-3xl font-black tracking-tighter uppercase flex items-center">
+            <span class="text-[#0a1425] inline-block animate-reveal">SM VISION</span>
+            <span class="text-sky-600 inline-block animate-reveal ml-1.5" style="animation-delay: 0.1s;">WORKS</span>
+          </h1>
+        </div>
       </a>
 
-      <!-- Desktop Navigation -->
-      <div class="hidden md:flex items-center space-x-8">
+      <div class="hidden md:flex items-center space-x-1">
         {navItems.map((item) => (
           <a 
             href={item.href}
-            class={`font-medium transition-all duration-300 ${
+            class={`text-[12px] font-black uppercase tracking-[0.2em] transition-all duration-300 px-5 py-2.5 rounded-full ${
               item.cta 
-                ? 'bg-gradient-to-r from-primary-600 to-accent-blue text-white px-6 py-2 rounded-full hover:shadow-lg hover:shadow-primary-200'
-                : 'text-gray-700 hover:text-primary-600'
+                ? 'bg-[#0a1425] text-white hover:bg-sky-600 ml-4 shadow-lg hover:-translate-y-0.5'
+                : 'text-gray-500 hover:text-[#0a1425] hover:bg-gray-50'
             }`}
           >
             {item.name}
@@ -39,40 +49,106 @@ const navItems = [
         ))}
       </div>
 
-      <!-- Mobile menu button -->
-      <button class="md:hidden text-gray-700" id="mobile-menu-button">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      <button 
+        class="md:hidden relative z-[110] p-2 text-[#0a1425] transition-transform active:scale-90" 
+        id="mobile-menu-button"
+        aria-label="Toggle Menu"
+      >
+        <svg class="w-8 h-8" id="menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path id="menu-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"/>
         </svg>
       </button>
     </div>
 
-    <!-- Mobile Navigation -->
-    <div class="hidden md:hidden mt-4 space-y-4" id="mobile-menu">
-      {navItems.map((item) => (
-        <a 
-          href={item.href}
-          class={`block text-center py-3 font-medium transition-all duration-300 ${
-            item.cta 
-              ? 'bg-gradient-to-r from-primary-600 to-accent-blue text-white rounded-lg'
-              : 'text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded-lg'
-          }`}
-        >
-          {item.name}
-        </a>
-      ))}
+    <div 
+      class="fixed inset-0 bg-[#0a1425]/40 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 md:hidden" 
+      id="menu-overlay"
+    ></div>
+
+    <div 
+      class="fixed top-0 right-0 bottom-0 w-[80%] max-w-sm bg-white shadow-2xl translate-x-full transition-transform duration-500 ease-out md:hidden flex flex-col pt-32 px-10 pb-10" 
+      id="mobile-menu"
+    >
+      <div class="flex flex-col space-y-4">
+        {navItems.map((item) => (
+          <a 
+            href={item.href}
+            class={`block text-left py-4 text-[15px] font-black uppercase tracking-[0.2em] border-b border-gray-50 transition-colors ${
+              item.cta 
+                ? 'text-sky-600 border-none pt-8'
+                : 'text-gray-600 hover:text-sky-600'
+            }`}
+          >
+            {item.name}
+          </a>
+        ))}
+      </div>
+      
+      <div class="mt-auto pt-10">
+        <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Connect with us</p>
+        <p class="text-[12px] font-black text-[#0a1425] mt-2">hello@smvisionworks.com</p>
+      </div>
     </div>
   </div>
-
-  <script>
-   const btn = document.getElementById('mobile-menu-button');
-const menu = document.getElementById('mobile-menu');
-
-if (btn && menu) {
-  btn.addEventListener('click', () => {
-    menu.classList.toggle('hidden');
-  });
-}
-
-  </script>
 </nav>
+
+<style>
+  .premium-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+  /* Logo Animation */
+  @keyframes textReveal {
+    0% { transform: translateY(100%); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+
+  .animate-reveal {
+    animation: textReveal 0.8s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+    display: inline-block;
+    will-change: transform, opacity;
+  }
+
+  /* Mobile Open States */
+  .menu-open #mobile-menu {
+    transform: translateX(0);
+  }
+  .menu-open #menu-overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  /* Prevent scrolling when menu is open */
+  :global(body.menu-open) {
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  const btn = document.getElementById('mobile-menu-button');
+  const menu = document.getElementById('mobile-menu');
+  const overlay = document.getElementById('menu-overlay');
+  const menuPath = document.getElementById('menu-path');
+  const body = document.body;
+
+  function toggleMenu() {
+    const isOpen = body.classList.toggle('menu-open');
+    
+    if (isOpen) {
+      // Switch to X icon
+      menuPath?.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+    } else {
+      // Switch to Burger icon
+      menuPath?.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+    }
+  }
+
+  btn?.addEventListener('click', toggleMenu);
+  overlay?.addEventListener('click', toggleMenu);
+
+  // Close menu if a link is clicked
+  const navLinks = menu?.querySelectorAll('a');
+  navLinks?.forEach(link => {
+    link.addEventListener('click', () => {
+      body.classList.remove('menu-open');
+      menuPath?.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+    });
+  });
+</script>

@@ -1,107 +1,152 @@
 ---
-
 import Layout from '../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+
+// Imports
+import sbuImage from '../assets/sbu.jpeg';
+import siyaImage from '../assets/siyabonga1.jpg';
+import ntoImage from '../assets/nto.jpg';
+import smVideo from '../assets/smvideo.mp4'; 
+
+const team = [
+  { 
+    name: 'Siyabonga Mthethwa', 
+    role: 'CEO & Founder', 
+    image: siyaImage, 
+    bio: 'The architect of our vision. Siyabonga bridges the gap between technical complexity and business growth, ensuring every project is a market-defining success.' 
+  },
+  { 
+    name: 'Sibusiso Mntambo', 
+    role: 'Head of Visuals', 
+    image: sbuImage, 
+    bio: 'A master of the lens. Sibusiso translates brand identity into cinematic reality, producing high-fidelity visual content that commands attention and leaves a lasting impact.' 
+  },
+  { 
+    name: 'Ntokozo Mthethwa', 
+    role: 'Head of Design', 
+    image: ntoImage, 
+    bio: 'The curator of elite visual identities. Ntokozo ensures every poster, graphic, and social ecosystem is engineered with precision, high-end aesthetics, and brand consistency.' 
+  },
+  { 
+    name: 'Brilliant Chauke', 
+    role: 'Lead Developer', 
+    image: null, 
+    bio: 'The engine behind our engineering. An ICT specialist obsessed with clean code and scalable architecture, turning impossible technical challenges into seamless digital products.' 
+  }
+];
 ---
 
 <Layout title="About Us">
-  <!-- Hero Section -->
-  <section class="relative overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-r from-primary-50 to-accent-blue/10 -z-10"></div>
-    <div class="container mx-auto px-6 py-16">
-      <div class="max-w-4xl mx-auto text-center">
-        <h1 class="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary-700 to-accent-blue bg-clip-text text-transparent">
-          Our Story
-        </h1>
-        <p class="text-xl text-gray-600 mb-8">
-          Founded with a vision to transform businesses through innovative software solutions
-        </p>
-      </div>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    .premium-font {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    @keyframes textReveal { 
+      0% { transform: translateY(60px); opacity: 0; filter: blur(10px); } 
+      100% { transform: translateY(0); opacity: 1; filter: blur(0); } 
+    }
+
+    .animate-reveal { 
+      animation: textReveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; 
+    }
+
+    .animation-delay-200 {
+      animation-delay: 0.3s;
+    }
+  </style>
+
+  <section class="relative pt-72 pb-32 overflow-hidden bg-[#0a1425] premium-font">
+    <div class="absolute inset-0 z-0">
+      <video 
+        src={smVideo} 
+        autoplay 
+        muted 
+        loop 
+        playsinline
+        class="w-full h-full object-cover object-[center_25%] opacity-30 grayscale scale-110"
+      ></video>
+      <div class="absolute inset-0 bg-gradient-to-b from-[#0a1425]/90 via-transparent to-white z-20"></div>
+    </div>
+    
+    <div class="container mx-auto px-6 text-center relative z-30">
+      <h1 class="text-6xl md:text-9xl font-extrabold mb-8 text-white tracking-tighter uppercase leading-none animate-reveal">
+        Our Story
+      </h1>
+      <p class="text-xl md:text-2xl text-white/50 max-w-3xl mx-auto font-light leading-relaxed tracking-tight animate-reveal opacity-0 animation-delay-200">
+        Weaponizing <span class="text-white font-medium">technology</span> and <span class="text-sky-400 font-medium">cinematography</span> to give South African brands the unfair digital advantage.
+      </p>
     </div>
   </section>
 
-  <!-- Mission & Vision -->
-  <section class="py-16">
+  <section class="py-24 bg-white relative z-30 -mt-16 rounded-t-[4rem] premium-font">
     <div class="container mx-auto px-6">
       <div class="grid md:grid-cols-2 gap-12">
-        <div class="bg-white rounded-2xl p-8 shadow-xl border border-gray-100">
-          <div class="w-16 h-16 bg-gradient-to-br from-primary-500 to-accent-blue rounded-xl flex items-center justify-center mb-6">
-            <span class="text-2xl text-white">🎯</span>
+        <div class="group bg-slate-50 p-12 rounded-[3.5rem] transition-all duration-500 hover:bg-[#0a1425] hover:text-white shadow-sm border border-slate-100">
+          <div class="w-14 h-14 bg-sky-500 text-white rounded-2xl flex items-center justify-center mb-8 shadow-lg shadow-sky-500/20 group-hover:rotate-6 transition-transform">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
           </div>
-          <h3 class="text-2xl font-bold mb-4">Our Mission</h3>
-          <p class="text-gray-600">
-            To empower businesses with cutting-edge software solutions that drive growth, enhance efficiency, and create exceptional user experiences. We believe in building technology that matters.
+          <h3 class="text-4xl font-extrabold mb-6 tracking-tight uppercase">Our Mission</h3>
+          <p class="text-lg leading-relaxed font-normal opacity-70 group-hover:opacity-100">
+            To empower businesses with market-defining software solutions that drive exponential growth and create legendary user experiences.
           </p>
         </div>
-
-        <div class="bg-white rounded-2xl p-8 shadow-xl border border-gray-100">
-          <div class="w-16 h-16 bg-gradient-to-br from-accent-purple to-accent-teal rounded-xl flex items-center justify-center mb-6">
-            <span class="text-2xl text-white">👁️</span>
+        <div class="group bg-slate-50 p-12 rounded-[3.5rem] transition-all duration-500 hover:bg-[#0a1425] hover:text-white shadow-sm border border-slate-100">
+          <div class="w-14 h-14 bg-sky-500 text-white rounded-2xl flex items-center justify-center mb-8 shadow-lg shadow-sky-500/20 group-hover:-rotate-6 transition-transform">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
           </div>
-          <h3 class="text-2xl font-bold mb-4">Our Vision</h3>
-          <p class="text-gray-600">
-            To be the leading software development partner for innovative companies worldwide, recognized for our technical excellence, client-centric approach, and transformative digital solutions.
+          <h3 class="text-4xl font-extrabold mb-6 tracking-tight uppercase">Our Vision</h3>
+          <p class="text-lg leading-relaxed font-normal opacity-70 group-hover:opacity-100">
+            To set the gold standard for African innovation, where world-class software engineering meets cinematic brand storytelling.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Values -->
-  <section class="py-16 bg-gradient-to-b from-white to-gray-50">
-    <div class="container mx-auto px-6">
-      <h2 class="text-4xl font-bold text-center mb-12">Our Values</h2>
-      <div class="grid md:grid-cols-3 gap-8">
-        {[
-          { icon: '💡', title: 'Innovation', desc: 'Constantly pushing boundaries with modern technologies' },
-          { icon: '🤝', title: 'Partnership', desc: 'Working collaboratively to achieve your goals' },
-          { icon: '⚡', title: 'Excellence', desc: 'Delivering high-quality, reliable solutions' },
-          { icon: '🔄', title: 'Agility', desc: 'Adapting quickly to changing requirements' },
-          { icon: '🔒', title: 'Integrity', desc: 'Transparent and honest in all dealings' },
-          { icon: '🎨', title: 'Creativity', desc: 'Designing solutions that stand out' }
-        ].map((value) => (
-          <div class="bg-white p-6 rounded-xl border border-gray-100 hover:shadow-lg transition-shadow">
-            <div class="text-3xl mb-4">{value.icon}</div>
-            <h4 class="text-xl font-bold mb-2">{value.title}</h4>
-            <p class="text-gray-600">{value.desc}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Team Section -->
-  <section class="py-16">
-    <div class="container mx-auto px-6">
-      <h2 class="text-4xl font-bold text-center mb-12">Our Leadership</h2>
-      <div class="grid md:grid-cols-3 gap-8">
-        {[
-          { name: 'Alex Johnson', role: 'CEO & Founder', bio: '15+ years in software architecture' },
-          { name: 'Sarah Chen', role: 'CTO', bio: 'Expert in scalable systems' },
-          { name: 'Marcus Lee', role: 'Head of Design', bio: 'Award-winning UI/UX designer' }
-        ].map((member) => (
-          <div class="text-center">
-            <div class="w-48 h-48 mx-auto mb-6 bg-gradient-to-br from-primary-200 to-accent-blue/30 rounded-full flex items-center justify-center text-6xl">
-              👤
-            </div>
-            <h3 class="text-2xl font-bold mb-2">{member.name}</h3>
-            <p class="text-primary-600 font-medium mb-2">{member.role}</p>
-            <p class="text-gray-600">{member.bio}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="py-16 bg-gradient-to-r from-primary-600 to-accent-blue">
+  <section class="py-32 bg-white premium-font">
     <div class="container mx-auto px-6 text-center">
-      <h2 class="text-4xl font-bold text-white mb-6">Ready to Build Something Amazing?</h2>
-      <p class="text-primary-100 text-xl mb-8 max-w-2xl mx-auto">
-        Join the hundreds of businesses we've helped transform with custom software solutions.
-      </p>
-      <a href="/contact" class="inline-block bg-white text-primary-600 font-bold px-8 py-4 rounded-full hover:shadow-2xl transition-all duration-300">
-        Start Your Project Today
-      </a>
+      <div class="mb-24">
+        <h2 class="text-5xl md:text-7xl font-extrabold text-slate-900 tracking-tighter uppercase">The Leadership</h2>
+        <div class="w-32 h-2 bg-sky-500 mx-auto rounded-full mt-6 shadow-md shadow-sky-500/20"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+        {team.map((member) => (
+          <div class="flex flex-col items-center group">
+            <div class="relative w-56 h-56 mb-10">
+              <div class="absolute inset-0 bg-gradient-to-tr from-sky-400 to-blue-600 rounded-full scale-105 group-hover:scale-115 transition-transform duration-700 opacity-20"></div>
+              
+              <div class="relative w-full h-full bg-slate-100 rounded-full overflow-hidden border-[6px] border-white shadow-2xl flex items-center justify-center">
+                {member.image ? (
+                  <Image 
+                    src={member.image} 
+                    alt={member.name} 
+                    class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110" 
+                  />
+                ) : (
+                  <div class="w-full h-full flex flex-col items-center justify-center bg-slate-50 text-sky-500/20">
+                    <svg class="w-28 h-28" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+                    <span class="text-[9px] font-bold tracking-[0.4em] text-slate-400 mt-2 uppercase">Architect</span>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <h3 class="text-2xl font-extrabold text-slate-900 mb-2 tracking-tight group-hover:text-sky-500 transition-colors uppercase leading-tight">
+              {member.name}
+            </h3>
+            <div class="inline-block px-4 py-1 bg-sky-50 rounded-full mb-6">
+               <p class="text-sky-600 font-extrabold uppercase tracking-[0.25em] text-[10px]">{member.role}</p>
+            </div>
+            <p class="text-slate-500 leading-relaxed text-[13px] font-medium max-w-[240px] opacity-80 group-hover:opacity-100 transition-opacity">
+              {member.bio}
+            </p>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 </Layout>

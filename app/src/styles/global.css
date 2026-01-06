@@ -40,4 +40,47 @@
   --gradient-primary: linear-gradient(90deg, var(--color-primary-500), var(--color-primary-600));
   --gradient-accent: linear-gradient(90deg, var(--color-accent-blue), var(--color-accent-orange));
   --gradient-teal: linear-gradient(90deg, var(--color-accent-teal), var(--color-accent-blue));
+}@layer utilities {
+  /* Scroll Logos Animation from INDEX.html  */
+  @keyframes scroll-logos {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .animate-scroll-logos {
+    animation: scroll-logos 30s linear infinite;
+  }
+
+  /* Shimmer Text Effect  */
+  .shimmer-text {
+    background: linear-gradient(90deg, #1f86ff, #dbe9ff, #1f86ff);
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: text-shimmer 3s ease-in-out infinite;
+  }
+  
+  @keyframes text-shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
 }
+
+  @keyframes scroll-logos {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  
+  .logo-carousel-container {
+    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+  }
+
+  .animate-scroll-logos {
+    width: max-content;
+    animation: scroll-logos 40s linear infinite;
+  }
+
+  .animate-scroll-logos:hover {
+    animation-play-state: paused;
+  }
